@@ -35,6 +35,18 @@
       "note": "",
       "part": 25,
       "sent_at": "2026-09-27T20:31:28Z"
+    },
+    {
+      "bid": "",
+      "event_id": "sha256:7646100903a347f00fa01716b2fb8ddaeda13203b94669c97276f60c746cba12",
+      "kind": "part_added",
+      "message_ids": [
+        53
+      ],
+      "messages": 1,
+      "note": "",
+      "part": 26,
+      "sent_at": "2026-12-23T22:22:00Z"
     }
   ],
   "reactions_offset": 128437435,
