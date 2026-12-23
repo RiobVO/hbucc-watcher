@@ -1,6 +1,6 @@
 {
   "assumptions": {
-    "last_verified": "2026-09-27T20:31:30Z",
+    "last_verified": "2026-12-23T22:22:04Z",
     "new_parts_appended_at_end": true,
     "rss_absent": true,
     "single_document": true
@@ -2402,22 +2402,196 @@
       "order": 25,
       "title": "Spending Your Effort",
       "volume": 27
+    },
+    {
+      "blocks": [
+        {
+          "bid": "b-b798eaa6",
+          "hash": "sha256:d61962eb40ebc679150e8885297aa354356f8d032b15875e281a124b1a54aa76",
+          "heading": "How Boris Uses Claude Code Today",
+          "kind": "intro",
+          "links": [
+            "https://x.com/bcherny/status/2135821781680509089"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821781680509089",
+          "text": "How Boris Uses Claude Code Today \"A lot has changed since the last time I shared how I use Claude Code. The way I use it now is different than how I used it a year ago.\" Twelve tips from Boris on how he works today: Projects and Tag instead of terminal tabs, everything in the cloud, auto mode on, routines in the background, and Claude doing the review, stewarding, and approvals. @bcherny · December 23, 2026 Click the tabs above to explore each tip → or use ← → arrow keys"
+        },
+        {
+          "bid": "b-727a7efd",
+          "hash": "sha256:d5773e1f5b31ff1b928661f46cf12aab49fd4f89b32f6c3450c229098f5cbd7c",
+          "heading": "95% Projects, 5% Tag",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821783450460597"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821783450460597",
+          "text": "1 95% Projects, 5% Tag How Boris used to work: \"a bunch of terminal tabs with many checkouts of the same repo, cycling between them to keep my Claudes unblocked.\" His verdict on it: \"it fragments your attention, and you spend all your time switching between tabs rather than doing the work.\" then · terminal tabs Many checkouts of the same repo, cycling between them to keep each Claude unblocked. ▸ now · Projects A few Projects at a time, each given a big task, like \"build a local egress proxy.\" Claude orchestrates subagents and bubbles up when it needs help. It does more work at a time than a single session would have, so I don't need to constantly unblock it. - Boris The other 5%: \"When I'm not using Projects, I use Tag in Slack. I don't use CLI much anymore, though many colleagues still prefer it. There's no one size fits all approach -- everyone is different.\" Try it Create a project from the Code tab in the Claude desktop app. ← intro cloud →"
+        },
+        {
+          "bid": "b-e04cc8a9",
+          "hash": "sha256:53838506fe7100c0630ebb1c0a93fb426ebe202f731774b9c665411ff5ccbd54",
+          "heading": "Run Everything in the Cloud",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821785723757018"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821785723757018",
+          "text": "2 Run Everything in the Cloud Two years ago, Boris says, \"the magic of Claude Code was that it ran locally.\" Over time that came with pain points: keeping the laptop open multiple local checkouts cleaning up old git worktrees crashes from too many parallel tsc's About six months ago he switched all his work to the cloud. \"After a bit of setup, the pain was gone.\" Claude could run for hours, days, and weeks unattended without me having to babysit it. - Boris Runs on For Local Local-only tasks, e.g. debugging slow wifi, cleaning up his hard drive Cloud Everything else ← projects + tag auto mode →"
+        },
+        {
+          "bid": "b-4cdab90e",
+          "hash": "sha256:ba86e692082cc99985e2feb195c9480e207b8e482c3f91990e08f793eeb478ad",
+          "heading": "Auto Mode for Everything",
+          "kind": "tip",
+          "links": [
+            "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+            "https://x.com/bcherny/status/2135821787854422273"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821787854422273",
+          "text": "3 Auto Mode for Everything If you're tired of clicking yes, yes, yes every time Claude asks to run a command, Boris says auto mode is the answer. How it works It uses a second Claude to decide whether or not a tool call should be allowed, so Claude runs much longer without you babysitting it. free , and included by default with all plans His read on it today: \"quite good at allowing the commands you would have allowed without rejecting commands unnecessarily.\" And it learns. When it blocks something it shouldn't have: /permissions From there you tell auto mode to allow it this time, or every time going forward. Announcement: Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans ← cloud verify →"
+        },
+        {
+          "bid": "b-d86f0a83",
+          "hash": "sha256:2e0a1b52ea8e3de13bfb8180e0c04ed8701cbcba89f267e87a69a89a432760c9",
+          "heading": "Give Claude a Way to Check Its Work",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821789733499201"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821789733499201",
+          "text": "4 Give Claude a Way to Check Its Work This might be the one tip that is still as relevant today as it was a year ago. - Boris Claude needs a way to test its work end to end, so it can spot bugs, test edge cases, and fix visual inconsistencies. His examples: iOS simulator in Claude Desktop Claude Chrome extension a Docker container with your service The best way, he says, is a skill called verify in the relevant .claude/skills/ folder. You can have as many as you want in a codebase, and they can nest. Claude knows to reach for the right one. The one in his screenshot: cli $ cat .claude/skills/verify/SKILL.md --- name: verify description: \"Check a change to the Claude Code CLI by running the built CLI and trying to break it. Use before shipping any change to what the CLI does, but not for docs or tests alone.\" user-invocable: true --- Run everything from apps/cli. 1. Build: bun run build 2. Use a workflow to find edge cases. Run the CLI and try to break your changes: odd or huge input, Escape halfway, the same thing twice, `--resume`, `-p`, the flag off 3. Say what you ran and what it showed. If it didn't build or start, give the error. ← auto mode routines →"
+        },
+        {
+          "bid": "b-e80bdeee",
+          "hash": "sha256:b29dee88d2cd124b647a630b9bea893ca9355927bbead4b1cca59812dd6d0b5d",
+          "heading": "Use Routines a Ton",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821792099041602"
+          ],
+          "refs_parts": [
+            23
+          ],
+          "source_url": "https://x.com/bcherny/status/2135821792099041602",
+          "text": "5 Use Routines a Ton Routines let Claude do work on a schedule without you checking in. Boris runs them every week for maintenance-style tasks: deleting dead code fuzzing the app to find crashes inlining shipped experiments fixing flaky tests optimizing CI speed reducing bundle size keeping docs up to date To start one, just ask Claude or Tag. You don't have to spend a long time crafting the perfect prompt -- Claude will get what you mean. - Boris Part 23 has the full set of maintenance routines Boris ran across the Claude apps in August. ← verify not prescriptive →"
+        },
+        {
+          "bid": "b-7425287a",
+          "hash": "sha256:f1ceae8b3ba81eb4ba8290ef6deb1af633b6f71fd33050e501b29502ee299b42",
+          "heading": "Say What You Want, Not How",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821793848156191"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821793848156191",
+          "text": "6 Say What You Want, Not How With older models you had to spell out every step and watch progress carefully, or Claude wouldn't do what you wanted. Now Boris says to give Claude a high-level prompt, the way you would a coworker. His example is fixing flaky tests: bad prompt \"audit every unit test in tests/unit/ and run them 5 times to find flaky tests. record results in results.txt. then start a new agent to check each result. then give me the list so I can confirm and tell you which tests to fix.\" ▸ good prompt \"fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.\" ← routines tools + MCPs →"
+        },
+        {
+          "bid": "b-b731b17f",
+          "hash": "sha256:04416c4de1e6fe046e1ad8035918ce0bb058793945034d2d03f5e385193f8bc4",
+          "heading": "Give Claude Your Tools and MCPs",
+          "kind": "tip",
+          "links": [
+            "https://claude.ai/code#settings/plugins/yours",
+            "https://x.com/bcherny/status/2135821795576156378"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821795576156378",
+          "text": "7 Give Claude Your Tools and MCPs When Claude makes the wrong call or misses the big picture, Boris says it's often because it didn't have enough context. So each time, he asks: What is the context Claude would have needed to do this better? - Boris Over time that left him with a few MCPs Claude Code can use in every session. These are the tools his team uses at work, so Claude sees the same context he does: GitHub Datadog Slack BigQuery Google Docs a few others Configure yours at claude.ai/code → settings → plugins . ← not prescriptive principles →"
+        },
+        {
+          "bid": "b-be1cac11",
+          "hash": "sha256:36441b55d7135f150270c0adc58fcc2c765d1a5ed508c51fbe499b9a8a1ca8d3",
+          "heading": "Product, Design, and Threat Models in the Code",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821797371326959"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821797371326959",
+          "text": "8 Product, Design, and Threat Models in the Code Another kind of context Boris finds increasingly important: the principles his team uses to build each product. He has started experimenting with putting them in his repos: docs/PRODUCT.md docs/DESIGN.md docs/SECURITY.md They share principles between team members and Claude, so that the model does things our way rather than the way it assumes a product should work. - Boris Why threat models matter most Without them, Claude can assume the worst and be overly conservative. If you clearly document what you care about from a security point of view, he says, Claude tends to make much better decisions. ← tools + MCPs review →"
+        },
+        {
+          "bid": "b-f424a202",
+          "hash": "sha256:87eb65ea25ce750de9afc4691f44d0cb6f09ed1a9d0411f2d713f6799ef28788",
+          "heading": "Automate Review, Stewarding, and Approvals",
+          "kind": "tip",
+          "links": [
+            "https://claude.dev/blog/solving-code-review-at-anthropic/",
+            "https://claude.com/product/code-review",
+            "https://x.com/bcherny/status/2135821799330050445"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821799330050445",
+          "text": "9 Automate Review, Stewarding, and Approvals At Anthropic, Claude does most of the work that gets a PR merged: Job What it covers Code review Reviewing the change Stewarding Fixing tests and builds and resolving review comments so that a PR can land Approvals Approving the PR It reduces the review burden for people, and Boris says the other effect surprised him: It also improves reliability and quality, since Claude's reviews are more thorough than a person's would have been. - Boris You pick the effort level, or run a review in your session: /code-review medium Use low effort for a cheap, fast review. Boris runs all his reviews in CI. Some people prefer to run them in their Code session. More: How the Claude Code team does code review · Code Review ← principles optimize →"
+        },
+        {
+          "bid": "b-d282c46b",
+          "hash": "sha256:fa085de3875718df0107e9b7f36aca740004c90fcca486dfdafb86366b3bc735",
+          "heading": "Optimize All the Things",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821801209184764"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821801209184764",
+          "text": "10 Optimize All the Things since Opus 4.8 , excellent at optimization Boris uses it all over the place: speeding up CI, reducing bundle sizes, improving product performance. Pair it with the verify tip (tab 4), so Claude can profile and test its work end to end. His examples: optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that ← review videos + artifacts →"
+        },
+        {
+          "bid": "b-02b3c81b",
+          "hash": "sha256:6245ca929a56f2f2fa2e4e141773ae50b8029ce6bc9a95b8d36b0219007fa1f6",
+          "heading": "Explanatory Videos and Artifacts",
+          "kind": "tip",
+          "links": [
+            "https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz",
+            "https://x.com/bcherny/status/2135821803000156538"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821803000156538",
+          "text": "11 Explanatory Videos and Artifacts In a new codebase, or when Claude builds a complex system, Boris asks for interactive artifacts and videos that explain the code at a high level. He can ask follow-up questions, and Claude explains tradeoffs, key decisions, and core systems. It feels like pairing with someone on a whiteboard. - Boris Where they end up He often includes these artifacts in code reviews, and shares them with coworkers to discuss technical designs. His example, from one of his open source repos (json-schema-to-typescript, per the video in the post): claude.ai/code/cshk_01VZ... ← optimize too hard →"
+        },
+        {
+          "bid": "b-b81635a7",
+          "hash": "sha256:68a64f697fec03c4cf1d33b85d85d0fec480e7fdb40fb1a5f75a60a32d2dda85",
+          "heading": "Ask for What Seems Too Hard",
+          "kind": "tip",
+          "links": [
+            "https://x.com/bcherny/status/2135821804933611812"
+          ],
+          "refs_parts": [],
+          "source_url": "https://x.com/bcherny/status/2135821804933611812",
+          "text": "12 Ask for What Seems Too Hard Boris's last tip, and the one he thinks people get wrong the most: many of us still use LLMs the way we did when we started. Claude gets smarter every couple of months, each time a new model comes out, and the work you can ask Opus 5.6 for \"looks nothing like the small tasks that Opus 4 could do.\" Next time, ask for a bigger version of what you want: Instead of Ask Claude to Fixing a test Fix all the tests and keep them fixed Fixing a bug Monitor your feedback queue and fix and verify each bug Building a small part of a system Design and build the whole thing, keeping you in the loop on key architectural decisions so you can guide it And if Claude can't do it yet, just try again in a month or two. You might be pleasantly surprised. - Boris ← videos + artifacts back to intro →"
+        }
+      ],
+      "declared_tips": 12,
+      "hash": "sha256:e653162b48e1585dc50a5baca4ece4456f03f7442f1adba5635693edaf2076f3",
+      "id": "part-26",
+      "number": 26,
+      "order": 26,
+      "title": "How Boris Uses Claude Code Today",
+      "volume": 28
     }
   ],
   "schema_version": 1,
   "shape": {
-    "blocks_count": 167,
+    "blocks_count": 180,
     "parser_profile": "v2-volume-tab",
-    "parts_count": 25,
-    "text_chars": 135465,
-    "tips_count": 142
+    "parts_count": 26,
+    "text_chars": 144570,
+    "tips_count": 154
   },
   "source": {
-    "content_hash": "sha256:b4cb6a63d504ef819149e92335155ca10f8090ddf1c9de8805bdf92aca386d20",
-    "etag": "W/\"d901b60701e77100aa30dafae0c44925-ssl\"",
-    "fetched_at": "2026-12-11T04:49:13Z",
+    "content_hash": "sha256:21e9fad39af027730c552caaa3239be162ed04c73dafba87650256c655e7c092",
+    "etag": "W/\"fb00347b263c8866e81e3be558b438c6-ssl\"",
+    "fetched_at": "2026-12-23T22:22:04Z",
     "last_modified": null,
-    "raw_bytes": 602889,
+    "raw_bytes": 637179,
     "site_author": "@CarolinaCherry",
     "url": "https://howborisusesclaudecode.com/"
   }
